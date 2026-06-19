@@ -1,0 +1,20 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.o
+*.obj
+
+# Compiled Executables
+*.exe
+*.out
+main
+
+# IDE / Tooling settings
+.vscode/
+
+# CMake build outputs
+build/
+CMakeCache.txt
+CMakeFiles/
+CMakeSettings.json

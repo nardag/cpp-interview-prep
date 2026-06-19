@@ -1,144 +1,51 @@
 # C++ Interview Prep & Learning
 
-> A personal repo for practicing C++ for coding interviews and learning modern C++.
+> A personal repo for rebuilding modern C++ and practicing for coding interviews.
 
 ## Purpose
-
-- Solve coding interview problems (arrays, trees, graphs, STL, etc.) in C++
-- Learn and experiment with modern C++ (C++17/20/23)
-- Build small C++ projects to practice real-world usage
+- Solve interview problems (arrays, strings, trees, graphs, DP…) in modern C++
+- Drill C++17/20 language + STL concepts with small, self-contained examples
+- Build a small project later to practice real-world C++ (CMake, tests, CI)
 
 ## Structure
-
 ```text
-intro/
-  basics.cpp
-  pointers.cpp
-  memory.cpp
-  references.cpp
-
-stl/
-  vector.cpp
-  string.cpp
-  map.cpp
-  set.cpp
-  algorithm.cpp
-
-interview-problems/
-  arrays/
-    two-sum.cpp
-    max-subarray.cpp
-    sliding-window.cpp
-  strings/
-    reverse-string.cpp
-    valid-palindrome.cpp
-  trees/
-    bst-insert.cpp
-    dfs.cpp
-    bfs.cpp
-  graphs/
-    bfs.cpp
-    dfs.cpp
-    shortest-path.cpp
-
-projects/
-  mini-cli-tool/
-  simple-game/
-
-tests/
-  ...
-
-CMakeLists.txt
-README.md
+cpp-interview-prep/
+├── cpp/                  # C++ concept drills — RAII, move semantics, templates, concurrency
+├── stl/                  # STL usage + internals — containers, algorithms
+├── interview-problems/   # one problem per file, grouped by pattern
+│   ├── arrays/
+│   ├── strings/
+│   ├── two-pointers/
+│   ├── trees/
+│   └── graphs/           #  … more patterns added as covered
+└── README.md
 ```
+*(Structure grows as topics are covered.)*
 
-## Concepts Covered
+## Topics
+- **Modern C++ (17/20):** RAII, move semantics, smart pointers, templates, lambdas, concurrency, STL internals, exception safety
+- **DSA patterns:** two pointers, sliding window, binary search, trees, graphs, heaps, DP, greedy, backtracking, bit manipulation
 
-- C++ basics: variables, types, control flow
-- Pointers, references, memory management
-- RAII, move semantics, `const`, `auto`
-- STL: `vector`, `string`, `map`, `set`, `algorithm`
-- Data structures: arrays, strings, trees, graphs
-- Algorithms: sorting, searching, DP, greedy, backtracking
-
-## Building
-
-Uses CMake as the build system.
-
+## Building & Running
+Day-to-day, each solution is a single self-contained file with its own `assert`-based tests. Compile and run one file:
 ```bash
-cmake -B build
-cmake --build build
+mkdir -p build
+g++ -std=c++20 interview-problems/arrays/two-sum.cpp -o build/sol && ./build/sol
 ```
-Alternatively you can use:
-```bash
-g++ -std=c++17 two-sum.cpp -o two-sum ./two-sum
-```
+A passing run prints `ok`; a failed `assert` aborts and names the line.
+*(CMake is introduced later for the multi-file project under `projects/`, not for single-file practice.)*
 
-## Running Solutions
+## Adding a New Problem
+1. Create `interview-problems/<pattern>/<problem-name>.cpp`.
+2. Write the solution + a few `assert`s in `main()`.
+3. Compile & run: `g++ -std=c++20 <file> -o build/sol && ./build/sol`.
+4. Validate on the judge, then commit: `<pattern>: <problem> (<complexity>)`.
 
-Each problem is in its own executable under `build/interview-problems/...`:
-
-```bash
-build/interview-problems/arrays/two-sum
-build/interview-problems/trees/bst-insert
-```
-
-Or run from the repo root:
-
-```bash
-./build/interview-problems/arrays/two-sum
-```
-
-
-
-## How to Add a New Problem
-
-1. Create a new file, e.g. `interview-problems/arrays/third-max.cpp`.
-2. Implement the solution in modern C++.
-3. Add a CMake target in `CMakeLists.txt` (see example below).
-4. Rebuild and test:
-
-```bash
-cmake --build build --target third-max
-./build/interview-problems/arrays/third-max
-```
-
-### Example CMake Target
-
-In `CMakeLists.txt`:
-
-```cmake
-add_executable(third-max interview-problems/arrays/third-max.cpp)
-target_include_directories(third-max PRIVATE ${CMAKE_SOURCE_DIR})
-target_compile_features(third-max PRIVATE cxx_std_17)
-```
-
-## Coding Style Guidelines
-
-
-- Document:
-  - Problem statement (or link)
-  - Approach
-  - Time/space complexity
-
-## Learning Workflow
-
-For each new concept or problem:
-
-1. Create a new `.cpp` file in the appropriate folder.
-2. Write a small, self-contained example or solution.
-3. Add comments explaining:
-   - What it does
-   - Key C++ concepts used
-   - Complexity
-4. Commit with a clear message:
-   - `Add two-sum solution (O(n) with hash map)`
-   - `Add vector examples and explain const references`
-
-Later, revisit old files and refactor as you learn more modern C++.
+## Coding Style
+- Modern C++17/20; prefer STL containers and RAII over manual `new`/`delete`.
+- Explicit `std::` in real code; avoid `using namespace std;` (especially in headers) and `<bits/stdc++.h>`.
+- `const`-correctness; small, focused functions.
+- One problem per file. Top-of-file comment: problem (or link), approach, time/space complexity.
 
 ## License
-
 Personal learning repo; code is for educational use.
-
----
